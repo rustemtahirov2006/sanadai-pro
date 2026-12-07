@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Sanad AI — Instant PDF Signature & Document Tools</title>
+  <meta name="description" content="Draw crisp signatures, enhance document photos, and create clean receipts directly in your browser. Fast, private, and free." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --indigo: #4f46e5;
+      --border: #e2e8f0;
+      --success: #059669;
+      --radius: 18px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    /* Clean Modern Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.22rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-accent {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .header-cta:hover {
+      background: #dbeafe;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Ad Placement */
+    .ad-box {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      margin: 12px 0 18px;
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+
+    .ad-placeholder {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 68%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      bottom: -80px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.72rem;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), #4338ca);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Tool Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        padding: 36px 32px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card.active-card {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Workspace */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .workspace-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workspace-top h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .sig-pad-wrap {
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      background: #fafcff;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#sigCanvas {
+      display: block;
+      width: 100%;
+      height: 200px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* SEO Article Box */
+    .seo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seo-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .seo-box p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 14px;
+    }
+
+    .bottom-nav a.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Custom Sheet + Pen Logo -->
+  <header>
+    <a href="#top" class="brand" aria-label="Sanad AI Home">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#4f46e5"/>
+          </linearGradient>
+        </defs>
+        <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+        <!-- Document Sheet -->
+        <path d="M9.5 8.5C9.5 7.67157 10.1716 7 11 7H19.5L24.5 12V27.5C24.5 28.3284 23.8284 29 23 29H11C10.1716 29 9.5 28.3284 9.5 27.5V8.5Z" fill="#ffffff"/>
+        <path d="M19.5 7V12H24.5L19.5 7Z" fill="#bfdbfe"/>
+        <!-- Subtle Document Lines -->
+        <line x1="12.5" y1="14.5" x2="18.5" y2="14.5" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="12.5" y1="18" x2="16.5" y2="18" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Pen Icon Inside Sheet -->
+        <path d="M23.8 17.2C24.4 16.6 25.4 16.6 26 17.2C26.6 17.8 26.6 18.8 26 19.4L19.2 26.2L16.2 26.8L16.8 23.8L23.8 17.2Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <span>Sanad <span class="brand-accent">AI</span></span>
+    </a>
+
+    <a href="#workspace" class="header-cta" onclick="switchTool('signature')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+      </svg>
+      Sign Now
+    </a>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Top Ad Slot -->
+    <div class="ad-box" aria-label="Sponsored placement">
+      <span class="ad-label">Sponsored</span>
+      <div class="ad-placeholder">Ad banner / direct sponsor placement</div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <polyline points="9 15 11 17 15 13"/>
+        </svg>
+        Instant Paperwork Suite
+      </div>
+      <h1>Sign &amp; Prepare Documents in Seconds</h1>
+      <p>Draw a clean signature with your finger, enhance document photos into crisp printable pages, and format quick quotes—all privately on your device.</p>
+      <div class="hero-actions">
+        <a href="#workspace" class="btn btn-primary" onclick="switchTool('signature')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          Create Signature
+        </a>
+        <a href="#tools" class="btn btn-ghost">All Tools</a>
+      </div>
+    </section>
+
+    <!-- Tools Grid -->
+    <section id="tools">
+      <div class="section-head">
+        <h2>Document Tools</h2>
+      </div>
+
+      <div class="grid">
+        <div id="card-signature" class="card active-card" onclick="switchTool('signature')">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Signature Maker</h3>
+            <p>Draw a smooth signature on your screen and download a transparent PNG.</p>
+          </div>
+        </div>
+
+        <div id="card-photo-doc" class="card" onclick="switchTool('photo-doc')">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Photo to Clean Sheet</h3>
+            <p>Convert a camera photo of a page or receipt into a high-contrast scan.</p>
+          </div>
+        </div>
+
+        <div id="card-invoice" class="card" onclick="switchTool('invoice')">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"/>
+              <path d="M8 7h8"/>
+              <path d="M8 11h8"/>
+              <path d="M8 15h5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Quick Receipt &amp; Quote</h3>
+            <p>Enter client details and export or copy a clean service summary fast.</p>
+          </div>
+        </div>
+
+        <div id="card-letter" class="card" onclick="switchTool('letter')">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Ready-to-Copy Letter</h3>
+            <p>Edit a formal request or notice template and copy it with one tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workspace -->
+    <section id="workspace" class="workspace" aria-live="polite">
+      <div class="workspace-top">
+        <h3 id="toolTitle">Signature Maker</h3>
+        <span style="font-size:0.78rem; color:#64748b; font-weight:600;">Private &amp; Local</span>
+      </div>
+
+      <!-- Mode: Signature -->
+      <div id="panel-signature">
+        <p style="margin:0 0 10px; font-size:0.88rem; color:#64748b;">Sign inside the pad below using your finger or stylus:</p>
+        <div class="sig-pad-wrap">
+          <canvas id="sigCanvas"></canvas>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" onclick="downloadSignature()">Download PNG</button>
+          <button type="button" class="btn btn-secondary" onclick="clearSignature()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Mode: Photo to Clean Document -->
+      <div id="panel-photo-doc" style="display:none;">
+        <div class="field">
+          <label for="docPhotoInput">Take or select a document photo</label>
+          <input id="docPhotoInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" />
+        </div>
+        <canvas id="photoCanvas" style="max-width:100%; border-radius:14px; border:1px solid #e2e8f0; display:none;"></canvas>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" onclick="downloadPhotoDoc()">Save Enhanced Image</button>
+        </div>
+      </div>
+
+      <!-- Mode: Quick Receipt / Quote -->
+      <div id="panel-invoice" style="display:none;">
+        <div class="field">
+          <label for="invClient">Client / Business Name</label>
+          <input id="invClient" type="text" placeholder="e.g., Northside Studio" />
+        </div>
+        <div class="field">
+          <label for="invService">Service / Item Summary</label>
+          <input id="invService" type="text" placeholder="e.g., Document Preparation" />
+        </div>
+        <div class="field">
+          <label for="invAmount">Amount ($)</label>
+          <input id="invAmount" type="number" inputmode="decimal" placeholder="150" />
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" onclick="copyInvoiceSummary()">Copy Summary</button>
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- Mode: Ready-to-Copy Letter -->
+      <div id="panel-letter" style="display:none;">
+        <div class="field">
+          <label for="letterText">Edit your document text</label>
+          <textarea id="letterText" rows="5">To Whom It May Concern,
+
+Please accept this notice regarding my request dated today. Thank you for your time and assistance.
+
+Sincerely,</textarea>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" onclick="copyLetterText()">Copy Text</button>
+        </div>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
+    </section>
+
+    <!-- Mid-Page Ad Slot -->
+    <div class="ad-box" aria-label="Sponsored placement">
+      <span class="ad-label">Sponsored</span>
+      <div class="ad-placeholder">Responsive banner / native ad unit</div>
+    </div>
+
+    <!-- SEO Guide -->
+    <article class="seo-box">
+      <h2>Fast Everyday Document Tools Without Desktop Software</h2>
+      <p>Sanad AI lets you draw transparent signatures, enhance document snapshots for clear printing, and prepare short client summaries right from your phone or tablet.</p>
+      <p>All processing runs directly on your device so pages load quickly and your files stay private.</p>
+    </article>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <a href="#top" class="active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="#tools">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <span>Tools</span>
+    </a>
+    <a href="#workspace" onclick="switchTool('signature')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+      </svg>
+      <span>Sign</span>
+    </a>
+  </nav>
+
+  <script>
+    const titles = {
+      'signature': 'Signature Maker',
+      'photo-doc': 'Photo to Clean Sheet',
+      'invoice': 'Quick Receipt & Quote',
+      'letter': 'Ready-to-Copy Letter'
+    };
+
+    function setStatus(msg) {
+      document.getElementById('statusMsg').textContent = msg;
+    }
+
+    function switchTool(toolKey) {
+      document.getElementById('toolTitle').textContent = titles[toolKey] || 'Sanad AI Tool';
+      ['signature', 'photo-doc', 'invoice', 'letter'].forEach((key) => {
+        const panel = document.getElementById('panel-' + key);
+        const card = document.getElementById('card-' + key);
+        if (panel) panel.style.display = key === toolKey ? 'block' : 'none';
+        if (card) card.classList.toggle('active-card', key === toolKey);
+      });
+      setStatus('');
+      if (toolKey === 'signature') resizeSignatureCanvas();
+      document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Signature Pad
+    const canvas = document.getElementById('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    function resizeSignatureCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = window.devicePixelRatio || 1;
+      const temp = document.createElement('canvas');
+      temp.width = canvas.width;
+      temp.height = canvas.height;
+      temp.getContext('2d').drawImage(canvas, 0, 0);
+
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#0f172a';
+      ctx.drawImage(temp, 0, 0, rect.width, rect.height);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches && e.touches[0];
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      drawing = false;
+    }
+
+    canvas.addEventListener('pointerdown', startDraw);
+    canvas.addEventListener('pointermove', moveDraw);
+    window.addEventListener('pointerup', endDraw);
+    window.addEventListener('resize', resizeSignatureCanvas);
+    resizeSignatureCanvas();
+
+    function clearSignature() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      setStatus('Signature cleared.');
+    }
+
+    function downloadSignature() {
+      const link = document.createElement('a');
+      link.download = 'sanadai-signature.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      setStatus('Signature PNG downloaded.');
+    }
+
+    // Photo Document Enhancer
+    const pCanvas = document.getElementById('photoCanvas');
+    const pCtx = pCanvas.getContext('2d');
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          pCanvas.width = img.width * scale;
+          pCanvas.height = img.height * scale;
+          pCtx.filter = 'grayscale(100%) contrast(135%) brightness(108%)';
+          pCtx.drawImage(img, 0, 0, pCanvas.width, pCanvas.height);
+          pCanvas.style.display = 'block';
+          setStatus('Document photo enhanced.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadPhotoDoc() {
+      if (pCanvas.style.display === 'none') {
+        setStatus('Please select a photo first.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = 'sanadai-document.jpg';
+      link.href = pCanvas.toDataURL('image/jpeg', 0.9);
+      link.click();
+      setStatus('Enhanced document image saved.');
+    }
+
+    // Copy Helpers
+    function copyTextValue(text, doneMsg) {
+      if (!text.trim()) {
+        setStatus('Nothing to copy yet.');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => setStatus(doneMsg));
+      } else {
+        setStatus(doneMsg);
+      }
+    }
+
+    function copyInvoiceSummary() {
+      const client = document.getElementById('invClient').value || 'Client';
+      const service = document.getElementById('invService').value || 'Service';
+      const amount = document.getElementById('invAmount').value || '0';
+      const summary = `Summary - ${client}\nItem: ${service}\nTotal: $${amount}`;
+      copyTextValue(summary, 'Summary copied to clipboard.');
+    }
+
+    function copyLetterText() {
+      const text = document.getElementById('letterText').value;
+      copyTextValue(text, 'Letter text copied to clipboard.');
+    }
+  </script>
+</body>
+</html>
