@@ -158,30 +158,6 @@
       padding: 16px;
     }
 
-    .ad-box {
-      background: var(--surface);
-      border: 1px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 10px 14px;
-      text-align: center;
-      margin: 12px 0 18px;
-    }
-
-    .ad-label {
-      display: block;
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #94a3b8;
-      margin-bottom: 3px;
-    }
-
-    .ad-placeholder {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
     .hero {
       position: relative;
       overflow: hidden;
@@ -566,7 +542,7 @@
     }
 
     @media print {
-      header, .ad-box, .hero, #tools, .controls-row, .tool-actions, .bottom-nav, .seo-box, #statusMsg {
+      header, .hero, #tools, .controls-row, .tool-actions, .bottom-nav, .seo-box, #statusMsg {
         display: none !important;
       }
       body {
@@ -611,11 +587,6 @@
   </header>
 
   <main id="top" class="container">
-
-    <div class="ad-box" aria-label="Sponsored placement">
-      <span class="ad-label">Sponsored</span>
-      <div class="ad-placeholder">Ad banner / direct sponsor placement</div>
-    </div>
 
     <section class="hero">
       <div class="hero-tag">
@@ -845,11 +816,6 @@ Sincerely,</textarea>
 
       <div id="statusMsg" class="status-msg"></div>
     </section>
-
-    <div class="ad-box" aria-label="Sponsored placement">
-      <span class="ad-label">Sponsored</span>
-      <div class="ad-placeholder">Responsive banner / native ad unit</div>
-    </div>
 
     <article class="seo-box">
       <h2>Online Document, Signature &amp; Quote Tools</h2>
