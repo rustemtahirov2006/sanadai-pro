@@ -3,93 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanad AI | Free online PDF, image and text tools</title>
-<meta name="description" content="Merge and split PDFs, convert images, read text from photos, make QR codes and passwords. Free, no sign-up, and your files never leave your device.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230F2A25'/%3E%3Cpath d='M12 8h11l6 6v18H12z' fill='%23fff'/%3E%3Cpath d='M23 8v6h6z' fill='%23b9cbc4'/%3E%3Cpath d='M15.5 23l3.5 3.5 6-7' fill='none' stroke='%231F6F5B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='30' r='5' fill='%23F0B429'/%3E%3C/svg%3E">
+<title>Sanad AI | Free PDF, Image and Text Tools Online</title>
+<meta name="description" content="Merge and split PDFs, compress and convert images, read text from photos (OCR), make QR codes and strong passwords. Free, no sign-up, files stay on your device.">
+<link rel="canonical" href="https://sanadai.pro/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0F2A25">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sanad AI"><meta property="og:title" content="Sanad AI | Free PDF, Image and Text Tools Online"><meta property="og:description" content="Merge and split PDFs, compress and convert images, read text from photos (OCR), make QR codes and strong passwords. Free, no sign-up, files stay on your device."><meta property="og:url" content="https://sanadai.pro/"><meta property="og:image" content="https://sanadai.pro/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sanad AI","url":"https://sanadai.pro/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#F1F4F1;--ink:#0F1F1C;--seal:#1F6F5B;--gold:#F0B429;--line:#d3dcd7;--mute:#55665f;--deep:#0F2A25}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.02em;line-height:1.1}
-a{color:var(--seal)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:25px;color:var(--ink);text-decoration:none}
-.brand .ai{background:var(--gold);color:var(--ink);font-size:14px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:0;line-height:1.2}
-nav a{margin-left:22px;color:var(--mute);font-weight:500;font-size:15px;text-decoration:none}
-nav a:hover{color:var(--ink)}
-.hero{background:var(--deep);color:#eaf1ee;border-radius:20px;padding:50px 46px;margin:26px 0 6px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;overflow:hidden}
-.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;margin:0 0 16px;color:#fff}
-.hero p{color:#b9cbc4;max-width:30em;margin:0 0 22px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:0;font-size:15px;font-weight:600;color:var(--gold)}
-.trust li::before{content:"\2713\00a0"}
-.stack{width:100%;max-width:290px;justify-self:center}
-.ad{display:flex;justify-content:center;margin:22px 0;min-height:50px;overflow:hidden}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0 0}
-.tool{display:flex;gap:16px;align-items:flex-start;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
-.tool:hover{border-color:var(--seal)}
-.tool i{flex:none;width:46px;height:46px;border-radius:11px;background:var(--seal);color:var(--gold);display:grid;place-items:center}
-.tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tool b{display:block;font:700 19px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin-bottom:2px}
-.tool span{color:var(--mute);font-size:15px;line-height:1.45}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.view{padding:26px 0 8px}
-.view h1{font-size:clamp(30px,6vw,46px);font-weight:800;margin:10px 0 10px}
-.view>p.lead{color:var(--mute);margin:0 0 22px;max-width:36em}
-.back{font-size:14px;font-weight:600;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;display:inline-block}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:0 0 18px;box-shadow:0 1px 2px rgba(15,31,28,.05)}
-label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
-input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #b7c4be;border-radius:8px;background:#fff;color:var(--ink)}
-textarea{min-height:200px;resize:vertical}
-.row{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}
-.row>div{flex:1 1 150px}
-button,.btn{font:700 16px Figtree,sans-serif;padding:11px 20px;border:0;border-radius:8px;background:var(--gold);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{background:#ffc94a}
-button.alt,.btn.alt{background:#fff;border:1.5px solid #b7c4be}
-button:disabled{opacity:.5;cursor:default}
-.drop{border:2px dashed var(--seal);border-radius:12px;padding:28px 16px;text-align:center;background:#f6faf8;cursor:pointer;margin:0 0 14px}
-.drop input{display:none}
-.drop strong{display:block;font:700 20px 'Bricolage Grotesque',sans-serif}
-.res{margin:14px 0 0;padding:0;list-style:none}
-.res li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;word-break:break-all}
-.sz{color:var(--mute);white-space:nowrap}
-.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 0}
-.stats div b{display:block;font:800 30px 'Bricolage Grotesque',sans-serif;color:var(--seal)}
-.stats div{color:var(--mute);font-size:14px}
-.note{font-size:14px;color:var(--mute)}
-#qrout{display:flex;justify-content:center;padding:14px}
-#qrout img{max-width:100%}
-.legal h2{font-size:22px;margin:26px 0 6px}
-.legal p,.legal li{max-width:40em}
-footer{margin-top:36px;background:var(--deep);color:#b9cbc4;padding:28px 0 80px;font-size:14px}
-footer a{margin-right:18px;color:#fff;text-decoration:none;font-weight:500}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 22px}.stack{display:none}}
-@media(max-width:620px){.tools{grid-template-columns:1fr}nav a{margin-left:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="/style.css">
 <!-- Popunder -->
 <script data-cfasync="false" src="https://abscloud.org/1/5614e784b2b7ab121eb3ba6e74078047"></script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="#home" aria-label="Sanad AI home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0F2A25"/><path d="M12 8h11l6 6v18H12z" fill="#fff"/><path d="M23 8v6h6z" fill="#b9cbc4"/><path d="M15.5 23l3.5 3.5 6-7" fill="none" stroke="#1F6F5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="30" r="5" fill="#F0B429"/></svg><span>Sanad</span><span class="ai">AI</span></a>
-<nav><a href="#home">Tools</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
+<a class="brand" href="/" aria-label="Sanad AI home"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4D43"/><stop offset="1" stop-color="#0A1A17"/></linearGradient><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#E5A41A"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9A81"/><stop offset="1" stop-color="#1B6652"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gb)"/><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".12"/><path d="M19 10.5h19l11 11v35H19z" fill="#000" opacity=".22"/><path d="M19 9h19l11 11v35H19z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M38 9v11h11z" fill="url(#gf)"/><rect x="25" y="16" width="8" height="2.4" rx="1.2" fill="#C9D6D1"/><rect x="25" y="49" width="18" height="2.4" rx="1.2" fill="#C9D6D1"/><path d="M26 37l7 7 13-15" fill="none" stroke="url(#gc)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sanad</span><span class="ai">AI</span></a>
+<nav><a href="/">Tools</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></nav>
 </div></header>
-
 <main class="wrap">
-
 <!-- Top banner: 728x90 on desktop, 320x50 on mobile -->
 <div class="ad" id="adtop"><script>
 (function(){var d=innerWidth>=768,k=d?'522c4c943f0d261871323fb599657c21':'39cdde8bf9c0665f8e32cd28b91d6631';
 document.write('<script>atOptions={"key":"'+k+'","format":"iframe","height":'+(d?90:50)+',"width":'+(d?728:320)+',"params":{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+k+'"><\/script>');})();
 </script></div>
 
-<!-- HOME -->
 <section class="view" id="v-home">
 <div class="hero"><div>
 <h1>Every file job, finished in seconds.</h1>
@@ -99,158 +41,9 @@ document.write('<script>atOptions={"key":"'+k+'","format":"iframe","height":'+(d
 <svg class="stack" viewBox="0 0 280 240" aria-hidden="true"><rect x="40" y="30" width="170" height="200" rx="12" fill="#1F6F5B" transform="rotate(-9 125 130)"/><rect x="62" y="22" width="170" height="200" rx="12" fill="#b9cbc4" transform="rotate(5 147 122)"/><rect x="52" y="18" width="170" height="200" rx="12" fill="#fff"/><path d="M52 30a12 12 0 0 1 12-12h106l52 52v10H52z" fill="none"/><rect x="74" y="44" width="80" height="9" rx="4.5" fill="#0F2A25"/><rect x="74" y="64" width="126" height="7" rx="3.5" fill="#d3dcd7"/><rect x="74" y="80" width="110" height="7" rx="3.5" fill="#d3dcd7"/><rect x="74" y="96" width="120" height="7" rx="3.5" fill="#d3dcd7"/><circle cx="137" cy="160" r="32" fill="#F0B429"/><path d="M121 160l11 11 20-23" fill="none" stroke="#0F2A25" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 <div class="tools">
-<a class="tool" href="#pdf-merge"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="16" rx="1.5"/><path d="M9 21h9a2 2 0 0 0 2-2V7"/></svg></i><div><b>Merge PDF</b><span>Join several PDF files into one document.</span></div></a><a class="tool" href="#image"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></i><div><b>Compress and convert images</b><span>Make JPG, PNG and WebP files smaller or switch formats.</span></div></a><a class="tool" href="#qr"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 19h2M19 14v2"/></svg></i><div><b>QR code maker</b><span>Turn a link or text into a PNG you can print.</span></div></a><a class="tool" href="#words"><i><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></i><div><b>Word counter</b><span>Count words, characters and reading time.</span></div></a><a class="tool" href="#case"><i><svg viewBox="0 0 24 24"><path d="M3 18l5-12 5 12M5 14h6M15 18v-5a3 3 0 0 1 6 0v5M15 15h6"/></svg></i><div><b>Text case converter</b><span>Switch text to upper, lower, title or sentence case.</span></div></a><a class="tool" href="#pdf-split"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></i><div><b>Split PDF</b><span>Keep only the pages you need.</span></div></a><a class="tool" href="#pdf-img"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8M6 13l3-3 3 3"/></svg></i><div><b>PDF to images</b><span>Save every PDF page as a PNG.</span></div></a><a class="tool" href="#img-pdf"><i><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><circle cx="10" cy="12" r="1.4"/><path d="M8 18l3-3 2 2 2-2 2 3"/></svg></i><div><b>Images to PDF</b><span>Combine photos into one PDF.</span></div></a><a class="tool" href="#ocr"><i><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></i><div><b>Image to text (OCR)</b><span>Read text from a photo or screenshot.</span></div></a><a class="tool" href="#password"><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b>Password generator</b><span>Create strong random passwords.</span></div></a><a class="tool" href="#percent"><i><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></i><div><b>Percentage calculator</b><span>Percent of, percent change and more.</span></div></a><a class="tool" href="#loan"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><div><b>Loan calculator</b><span>Monthly payment and total interest.</span></div></a>
+<a class="tool" href="/pdf-merge"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="16" rx="1.5"/><path d="M9 21h9a2 2 0 0 0 2-2V7"/></svg></i><div><b>Merge PDF</b><span>Join several PDF files into one document.</span></div></a><a class="tool" href="/image"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></i><div><b>Compress and convert images</b><span>Make JPG, PNG and WebP files smaller or switch formats.</span></div></a><a class="tool" href="/qr"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 19h2M19 14v2"/></svg></i><div><b>QR code maker</b><span>Turn a link or text into a PNG you can print.</span></div></a><a class="tool" href="/words"><i><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></i><div><b>Word counter</b><span>Count words, characters and reading time.</span></div></a><a class="tool" href="/case"><i><svg viewBox="0 0 24 24"><path d="M3 18l5-12 5 12M5 14h6M15 18v-5a3 3 0 0 1 6 0v5M15 15h6"/></svg></i><div><b>Text case converter</b><span>Switch text to upper, lower, title or sentence case.</span></div></a><a class="tool" href="/pdf-split"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></i><div><b>Split PDF</b><span>Keep only the pages you need.</span></div></a><a class="tool" href="/pdf-img"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8M6 13l3-3 3 3"/></svg></i><div><b>PDF to images</b><span>Save every PDF page as a PNG.</span></div></a><a class="tool" href="/img-pdf"><i><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><circle cx="10" cy="12" r="1.4"/><path d="M8 18l3-3 2 2 2-2 2 3"/></svg></i><div><b>Images to PDF</b><span>Combine photos into one PDF.</span></div></a><a class="tool" href="/ocr"><i><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></i><div><b>Image to text (OCR)</b><span>Read text from a photo or screenshot.</span></div></a><a class="tool" href="/password"><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b>Password generator</b><span>Create strong random passwords.</span></div></a><a class="tool" href="/percent"><i><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></i><div><b>Percentage calculator</b><span>Percent of, percent change and more.</span></div></a><a class="tool" href="/loan"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><div><b>Loan calculator</b><span>Monthly payment and total interest.</span></div></a>
 </div>
 </section>
-
-<!-- PDF MERGE -->
-<section class="view" id="v-pdf-merge" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Merge PDF files</h1>
-<p class="lead">Add two or more PDFs, put them in order, and download one combined file.</p>
-<div class="panel">
-<label class="drop" for="pdfin"><strong>Choose PDF files</strong>or drop them here<input id="pdfin" type="file" accept="application/pdf" multiple></label>
-<ul class="res" id="pdflist"></ul>
-<p><button id="pdfgo" disabled>Merge and download</button></p>
-<p class="note" id="pdfmsg">Nothing is uploaded. The merge happens on your device.</p>
-</div>
-</section>
-
-<!-- IMAGE -->
-<section class="view" id="v-image" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Compress and convert images</h1>
-<p class="lead">Make photos smaller for email and websites, or switch between JPG, PNG and WebP.</p>
-<div class="panel">
-<label class="drop" for="imgin"><strong>Choose images</strong>or drop them here<input id="imgin" type="file" accept="image/*" multiple></label>
-<div class="row">
-<div><label for="imgfmt">Save as</label><select id="imgfmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
-<div><label for="imgq">Quality (<span id="qv">80</span>%)</label><input id="imgq" type="range" min="10" max="100" value="80" style="width:100%"></div>
-<div><label for="imgw">Max width (px)</label><input id="imgw" type="number" placeholder="Original size" min="50"></div>
-</div>
-<p><button id="imggo" disabled>Process images</button></p>
-<ul class="res" id="imglist"></ul>
-<p class="note">PNG ignores the quality setting. Images stay on your device.</p>
-</div>
-</section>
-
-<!-- QR -->
-<section class="view" id="v-qr" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>QR code maker</h1>
-<p class="lead">Type a link or any text and download the code as a PNG.</p>
-<div class="panel">
-<label for="qrtext">Link or text</label>
-<input id="qrtext" type="text" placeholder="https://example.com">
-<p><button id="qrgo">Make QR code</button></p>
-<div id="qrout"></div>
-<p><a class="btn alt" id="qrdl" href="#" download="qr-code.png" hidden>Download PNG</a></p>
-</div>
-</section>
-
-<!-- WORDS -->
-<section class="view" id="v-words" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Word counter</h1>
-<p class="lead">Paste or type below. The numbers update as you write.</p>
-<div class="panel">
-<label for="wtext">Your text</label>
-<textarea id="wtext"></textarea>
-<div class="stats">
-<div><b id="w1">0</b>words</div><div><b id="w2">0</b>characters</div><div><b id="w3">0</b>without spaces</div><div><b id="w4">0</b>sentences</div><div><b id="w5">0 min</b>reading time</div>
-</div>
-</div>
-</section>
-
-<!-- CASE -->
-<section class="view" id="v-case" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Text case converter</h1>
-<p class="lead">Change the capitalization of any text with one tap.</p>
-<div class="panel">
-<label for="ctext">Your text</label>
-<textarea id="ctext"></textarea>
-<p style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="alt" data-c="up">UPPERCASE</button><button class="alt" data-c="low">lowercase</button><button class="alt" data-c="title">Title Case</button><button class="alt" data-c="sent">Sentence case</button><button id="ccopy">Copy text</button>
-</p>
-</div>
-</section>
-
-<section class="view" id="v-pdf-split" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Split PDF</h1>
-<p class="lead">Choose the pages you want and save them as a new PDF.</p>
-<div class="panel"><label class="drop" for="spin"><strong>Choose a PDF</strong><span id="spinn">or drop it here</span><input id="spin" type="file" accept="application/pdf"></label><label for="sprange">Pages to keep</label><input id="sprange" type="text" placeholder="1-3, 5, 8-10"><p><button id="spgo" disabled>Extract and download</button></p><p class="note" id="spmsg">Nothing is uploaded.</p></div>
-</section>
-
-<section class="view" id="v-pdf-img" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>PDF to images</h1>
-<p class="lead">Turn each page of a PDF into a PNG image (first 30 pages).</p>
-<div class="panel"><label class="drop" for="p2in"><strong>Choose a PDF</strong><span id="p2inn">or drop them here</span><input id="p2in" type="file" accept="application/pdf"></label><p><button id="p2go" disabled>Convert pages</button></p><p class="note" id="p2msg">Nothing is uploaded.</p><ul class="res" id="p2list"></ul></div>
-</section>
-
-<section class="view" id="v-img-pdf" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Images to PDF</h1>
-<p class="lead">Put one or more photos into a single PDF, one image per page.</p>
-<div class="panel"><label class="drop" for="i2in"><strong>Choose images</strong><span id="i2inn">or drop them here</span><input id="i2in" type="file" accept="image/*" multiple></label><ul class="res" id="i2list"></ul><p><button id="i2go" disabled>Create PDF</button></p><p class="note" id="i2msg">Nothing is uploaded.</p></div>
-</section>
-
-<section class="view" id="v-ocr" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Image to text (OCR)</h1>
-<p class="lead">Read the text in a photo or screenshot and copy it.</p>
-<div class="panel"><label class="drop" for="ocin"><strong>Choose an image</strong><span id="ocinn">or drop them here</span><input id="ocin" type="file" accept="image/*"></label><div class="row"><div><label for="oclang">Language in the image</label><select id="oclang"><option value="eng">English</option><option value="aze">Azerbaijani</option><option value="rus">Russian</option><option value="tur">Turkish</option></select></div></div><p><button id="ocgo" disabled>Read text</button></p><p class="note" id="ocmsg">The first run downloads a language file and can take a moment. Your image stays on your device.</p><textarea id="octext" aria-label="Recognized text"></textarea><p><button class="alt" id="occopy">Copy text</button></p></div>
-</section>
-
-<section class="view" id="v-password" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Password generator</h1>
-<p class="lead">Random passwords made on your device. They are never sent or stored.</p>
-<div class="panel"><label for="pwout">Your password</label><input id="pwout" type="text" readonly><div class="row" style="margin-top:14px"><div><label for="pwlen">Length: <span id="pwv">16</span></label><input id="pwlen" type="range" min="8" max="64" value="16" style="width:100%"></div></div><p><label><input type="checkbox" class="pwo" value="abcdefghijklmnopqrstuvwxyz" checked> Lowercase</label><label><input type="checkbox" class="pwo" value="ABCDEFGHIJKLMNOPQRSTUVWXYZ" checked> Uppercase</label><label><input type="checkbox" class="pwo" value="0123456789" checked> Numbers</label><label><input type="checkbox" class="pwo" value="!@#$%^&amp;*()-_=+[]{};:,.?" checked> Symbols</label></p><p><button id="pwgo">New password</button> <button class="alt" id="pwcopy">Copy</button></p></div>
-</section>
-
-<section class="view" id="v-percent" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Percentage calculator</h1>
-<p class="lead">Fill in the numbers. Results appear instantly.</p>
-<div class="panel"><div class="row"><div><label for="a1">What is (%)</label><input id="a1" type="number"></div><div><label for="a2">of</label><input id="a2" type="number"></div><div><label>Result</label><b id="ar" style="font-size:26px">-</b></div></div><div class="row"><div><label for="b1">Number</label><input id="b1" type="number"></div><div><label for="b2">is what % of</label><input id="b2" type="number"></div><div><label>Result</label><b id="br" style="font-size:26px">-</b></div></div><div class="row"><div><label for="c1">Change from</label><input id="c1" type="number"></div><div><label for="c2">to</label><input id="c2" type="number"></div><div><label>Change</label><b id="cr" style="font-size:26px">-</b></div></div></div>
-</section>
-
-<section class="view" id="v-loan" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Loan calculator</h1>
-<p class="lead">Estimate your monthly payment and the interest you will pay in total.</p>
-<div class="panel"><div class="row"><div><label for="l1">Loan amount</label><input id="l1" type="number" value="10000"></div><div><label for="l2">Yearly interest (%)</label><input id="l2" type="number" value="12"></div><div><label for="l3">Term (years)</label><input id="l3" type="number" value="3"></div></div><div class="stats"><div><b id="lr1">-</b>monthly payment</div><div><b id="lr2">-</b>total paid</div><div><b id="lr3">-</b>total interest</div></div><p class="note">Equal monthly payments (annuity). Fees are not included.</p></div>
-</section>
-
-<!-- PRIVACY -->
-<section class="view legal" id="v-privacy" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Privacy policy</h1>
-<p class="lead">Last updated: December 2026</p>
-<h2>Your files</h2>
-<p>All tools on Sanad AI (sanadai.pro) work inside your browser. Files, images and text you add are processed on your own device and are not uploaded to our servers.</p>
-<h2>Advertising</h2>
-<p>This site is free because it shows ads from Adsterra, a third-party ad network. Ad partners may use cookies and similar technologies to show ads and measure how they perform. You can limit this in your browser settings or with an ad blocker.</p>
-<h2>Analytics and cookies</h2>
-<p>We may collect anonymous usage data such as pages visited, device type and country. We do not ask you to create an account and we do not sell personal data.</p>
-<h2>Children</h2>
-<p>The site is not directed to children under 13.</p>
-<h2>Contact</h2>
-<p>Questions about this policy? See the <a href="#contact">contact page</a>.</p>
-</section>
-
-<!-- CONTACT -->
-<section class="view legal" id="v-contact" hidden>
-<a class="back" href="#home">All tools</a>
-<h1>Contact</h1>
-<p class="lead">Found a bug or want a tool added? Write to us.</p>
-<p><a class="btn" href="mailto:hello@sanadai.pro">hello@sanadai.pro</a></p>
-<p class="note">We usually reply within a few days.</p>
-</section>
-
 <!-- 300x250 -->
 <div class="ad"><script>
   atOptions = {
@@ -270,145 +63,11 @@ document.write('<script>atOptions={"key":"'+k+'","format":"iframe","height":'+(d
 </div>
 
 </main>
-
 <footer><div class="wrap">
-<a href="#home">Tools</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a>
+<a href="/">Tools</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a>
 <div style="margin-top:8px">&copy; 2026 Sanad AI &middot; sanadai.pro</div>
 </div></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-var $=function(s){return document.querySelector(s)};
-var T={home:'Sanad AI | Free online PDF, image and text tools','pdf-merge':'Merge PDF files online, free | Sanad AI',image:'Compress and convert images online | Sanad AI',qr:'Free QR code maker | Sanad AI',words:'Word and character counter | Sanad AI','case':'Text case converter | Sanad AI','pdf-split':'Split PDF online, free | Sanad AI','pdf-img':'PDF to images (PNG) | Sanad AI',
-'img-pdf':'Images to PDF converter | Sanad AI',ocr:'Image to text OCR, free | Sanad AI',password:'Strong password generator | Sanad AI',percent:'Percentage calculator | Sanad AI',loan:'Loan payment calculator | Sanad AI',
-privacy:'Privacy policy | Sanad AI',contact:'Contact | Sanad AI'};
-function route(){var h=location.hash.slice(1)||'home';if(!$('#v-'+h))h='home';
-document.querySelectorAll('.view').forEach(function(v){v.hidden=v.id!=='v-'+h});
-document.title=T[h];window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);route();
-
-function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
-function kb(n){return n>1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
-document.querySelectorAll('.drop').forEach(function(d){
-['dragover','drop'].forEach(function(e){d.addEventListener(e,function(ev){ev.preventDefault();if(e==='drop'){var i=d.querySelector('input');i.files=ev.dataTransfer.files;i.dispatchEvent(new Event('change'))}})})});
-
-/* PDF merge */
-var pdfs=[];
-function drawPdf(){var ul=$('#pdflist');ul.innerHTML='';
-pdfs.forEach(function(f,i){var li=document.createElement('li');
-li.innerHTML='<span>'+f.name.replace(/</g,'&lt;')+' <span class="sz">'+kb(f.size)+'</span></span><span><button class="alt" data-u="'+i+'" aria-label="Move up">Up</button> <button class="alt" data-x="'+i+'" aria-label="Remove">Remove</button></span>';ul.appendChild(li)});
-$('#pdfgo').disabled=pdfs.length<2}
-$('#pdfin').addEventListener('change',function(e){pdfs=pdfs.concat(Array.from(e.target.files));e.target.value='';drawPdf()});
-$('#pdflist').addEventListener('click',function(e){var u=e.target.dataset.u,x=e.target.dataset.x;
-if(u!==undefined&&u>0){var t=pdfs[u];pdfs[u]=pdfs[u-1];pdfs[u-1]=t}
-if(x!==undefined)pdfs.splice(x,1);drawPdf()});
-$('#pdfgo').addEventListener('click',async function(){var m=$('#pdfmsg');m.textContent='Merging...';
-try{var out=await PDFLib.PDFDocument.create();
-for(var f of pdfs){var d=await PDFLib.PDFDocument.load(await f.arrayBuffer());
-(await out.copyPages(d,d.getPageIndices())).forEach(function(p){out.addPage(p)})}
-save(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');m.textContent='Done. Your merged file was downloaded.'}
-catch(err){m.textContent='Could not merge. One of the files may be damaged or password-protected.'}});
-
-/* Images */
-var imgs=[];
-$('#imgin').addEventListener('change',function(e){imgs=Array.from(e.target.files);$('#imggo').disabled=!imgs.length;
-$('#imglist').innerHTML=imgs.map(function(f){return '<li><span>'+f.name.replace(/</g,'&lt;')+'</span><span class="sz">'+kb(f.size)+'</span></li>'}).join('')});
-$('#imgq').addEventListener('input',function(e){$('#qv').textContent=e.target.value});
-$('#imggo').addEventListener('click',async function(){var ul=$('#imglist');ul.innerHTML='';
-var type=$('#imgfmt').value,q=$('#imgq').value/100,mw=parseInt($('#imgw').value)||0,ext={'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[type];
-for(var f of imgs){var li=document.createElement('li');
-try{var b=await createImageBitmap(f),s=mw&&b.width>mw?mw/b.width:1,c=document.createElement('canvas');
-c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);var x=c.getContext('2d');
-if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
-x.drawImage(b,0,0,c.width,c.height);
-var blob=await new Promise(function(r){c.toBlob(r,type,q)});
-var name=f.name.replace(/\.[^.]+$/,'')+'-sanad.'+ext;
-li.innerHTML='<span>'+name.replace(/</g,'&lt;')+'<br><span class="sz">'+kb(f.size)+' to '+kb(blob.size)+'</span></span>';
-var a=document.createElement('a');a.className='btn';a.textContent='Download';a.href=URL.createObjectURL(blob);a.download=name;li.appendChild(a)}
-catch(err){li.textContent=f.name+': could not read this image.'}
-ul.appendChild(li)}});
-
-/* QR */
-$('#qrgo').addEventListener('click',function(){var t=$('#qrtext').value.trim(),o=$('#qrout');o.innerHTML='';
-if(!t){o.textContent='Enter a link or some text first.';return}
-new QRCode(o,{text:t,width:256,height:256,correctLevel:QRCode.CorrectLevel.M});
-setTimeout(function(){var c=o.querySelector('canvas');if(c){var d=$('#qrdl');d.href=c.toDataURL('image/png');d.hidden=false}},60)});
-
-/* Words */
-$('#wtext').addEventListener('input',function(e){var t=e.target.value,w=(t.trim().match(/\S+/g)||[]).length;
-$('#w1').textContent=w;$('#w2').textContent=t.length;$('#w3').textContent=t.replace(/\s/g,'').length;
-$('#w4').textContent=(t.match(/[^.!?]+[.!?]+/g)||[]).length||(w?1:0);
-var m=w/200;$('#w5').textContent=w?(m<1?'<1 min':Math.ceil(m)+' min'):'0 min'});
-
-/* Case */
-document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){var t=$('#ctext'),v=t.value,k=b.dataset.c;
-t.value=k==='up'?v.toUpperCase():k==='low'?v.toLowerCase():k==='title'?v.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,c){return a+c.toUpperCase()}):v.toLowerCase().replace(/(^\s*|[.!?]\s+)(\S)/g,function(m,a,c){return a+c.toUpperCase()})})});
-$('#ccopy').addEventListener('click',function(){var t=$('#ctext');t.select();
-(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.resolve(document.execCommand('copy'))).then(function(){$('#ccopy').textContent='Copied';setTimeout(function(){$('#ccopy').textContent='Copy text'},1500)})});
-
-function lib(u){return new Promise(function(r,j){var e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
-function pick(id,btn,names){$(id).addEventListener('change',function(e){var n=e.target.files.length;$(btn).disabled=!n;
-if($(id+'n'))$(id+'n').textContent=n?Array.from(e.target.files).map(function(f){return f.name}).join(', '):'or drop here'})}
-['#spin','#p2in','#i2in','#ocin'].forEach(function(i,k){pick(i,['#spgo','#p2go','#i2go','#ocgo'][k])});
-function canv(b,s){var c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c}
-function jpg(c){return new Promise(function(r){c.toBlob(r,'image/jpeg',.92)})}
-
-/* Split PDF */
-$('#spgo').addEventListener('click',async function(){var m=$('#spmsg');
-try{var d=await PDFLib.PDFDocument.load(await $('#spin').files[0].arrayBuffer()),n=d.getPageCount(),idx=[];
-$('#sprange').value.split(',').forEach(function(p){var q=p.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!q)return;for(var i=+q[1];i<=+(q[2]||q[1]);i++)if(i>=1&&i<=n)idx.push(i-1)});
-if(!idx.length){m.textContent='Enter pages like 1-3, 5. This file has '+n+' pages.';return}
-var o=await PDFLib.PDFDocument.create();(await o.copyPages(d,idx)).forEach(function(p){o.addPage(p)});
-save(new Blob([await o.save()],{type:'application/pdf'}),'split.pdf');m.textContent='Done. Kept '+idx.length+' of '+n+' pages.'}
-catch(e){m.textContent='Could not read this PDF. It may be damaged or password-protected.'}});
-
-/* PDF to images */
-$('#p2go').addEventListener('click',async function(){var m=$('#p2msg'),ul=$('#p2list');ul.innerHTML='';m.textContent='Loading...';
-try{await lib('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-var pdf=await pdfjsLib.getDocument({data:await $('#p2in').files[0].arrayBuffer()}).promise,n=Math.min(pdf.numPages,30);
-for(var i=1;i<=n;i++){m.textContent='Page '+i+' of '+n+'...';var pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=document.createElement('canvas');
-c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-var b=await new Promise(function(r){c.toBlob(r,'image/png')}),li=document.createElement('li'),a=document.createElement('a');
-li.innerHTML='<span>Page '+i+' <span class="sz">'+kb(b.size)+'</span></span>';a.className='btn';a.textContent='Download';a.href=URL.createObjectURL(b);a.download='page-'+i+'.png';li.appendChild(a);ul.appendChild(li)}
-m.textContent='Done.'}catch(e){m.textContent='Could not convert this PDF. It may be damaged, password-protected, or you are offline.'}});
-
-/* Images to PDF */
-$('#i2in').addEventListener('change',function(e){$('#i2list').innerHTML=Array.from(e.target.files).map(function(f){return '<li><span>'+f.name.replace(/</g,'&lt;')+'</span><span class="sz">'+kb(f.size)+'</span></li>'}).join('')});
-$('#i2go').addEventListener('click',async function(){var m=$('#i2msg');m.textContent='Creating...';
-try{var o=await PDFLib.PDFDocument.create();
-for(var f of $('#i2in').files){var b=await createImageBitmap(f),c=canv(b,Math.min(1,1600/Math.max(b.width,b.height))),im=await o.embedJpg(await (await jpg(c)).arrayBuffer());
-o.addPage([c.width,c.height]).drawImage(im,{x:0,y:0,width:c.width,height:c.height})}
-save(new Blob([await o.save()],{type:'application/pdf'}),'images.pdf');m.textContent='Done. Your PDF was downloaded.'}
-catch(e){m.textContent='Could not create the PDF. Make sure every file is a normal image (JPG, PNG, WebP).'}});
-
-/* OCR */
-$('#ocgo').addEventListener('click',async function(){var m=$('#ocmsg');m.textContent='Loading reader...';
-try{await lib('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js');
-var r=await Tesseract.recognize($('#ocin').files[0],$('#oclang').value,{logger:function(x){if(x.status==='recognizing text')m.textContent='Reading text... '+Math.round(x.progress*100)+'%'}});
-$('#octext').value=r.data.text.trim();m.textContent=r.data.text.trim()?'Done.':'No text found. Try a sharper, larger image.'}
-catch(e){m.textContent='Could not read the image. Check your connection and try again.'}});
-$('#occopy').addEventListener('click',function(){var t=$('#octext');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);$('#occopy').textContent='Copied';setTimeout(function(){$('#occopy').textContent='Copy text'},1500)});
-
-/* Password */
-function pw(){var set=Array.from(document.querySelectorAll('.pwo:checked')).map(function(c){return c.value}).join(''),n=+$('#pwlen').value;$('#pwv').textContent=n;
-if(!set){$('#pwout').value='Select at least one option';return}
-var a=new Uint32Array(n);crypto.getRandomValues(a);$('#pwout').value=Array.from(a).map(function(x){return set[x%set.length]}).join('')}
-$('#pwgo').addEventListener('click',pw);$('#pwlen').addEventListener('input',pw);document.querySelectorAll('.pwo').forEach(function(c){c.addEventListener('change',pw)});pw();
-$('#pwcopy').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText($('#pwout').value);$('#pwcopy').textContent='Copied';setTimeout(function(){$('#pwcopy').textContent='Copy'},1500)});
-
-/* Calculators */
-function f2(n){return isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:2}):'-'}
-function pc(){var a=+$('#a1').value,b=+$('#a2').value;$('#ar').textContent=$('#a1').value&&$('#a2').value?f2(a/100*b):'-';
-a=+$('#b1').value;b=+$('#b2').value;$('#br').textContent=$('#b1').value&&b?f2(a/b*100)+'%':'-';
-a=+$('#c1').value;b=+$('#c2').value;$('#cr').textContent=$('#c1').value&&a&&$('#c2').value?f2((b-a)/Math.abs(a)*100)+'%':'-'}
-['a1','a2','b1','b2','c1','c2'].forEach(function(i){$('#'+i).addEventListener('input',pc)});
-function ln(){var P=+$('#l1').value,r=+$('#l2').value/1200,n=+$('#l3').value*12;if(!(P>0&&n>0)){['1','2','3'].forEach(function(i){$('#lr'+i).textContent='-'});return}
-var m=r?P*r/(1-Math.pow(1+r,-n)):P/n;$('#lr1').textContent=f2(m);$('#lr2').textContent=f2(m*n);$('#lr3').textContent=f2(m*n-P)}
-['l1','l2','l3'].forEach(function(i){$('#'+i).addEventListener('input',ln)});ln();
-</script>
-
+<script src="/app.js"></script>
 <!-- Social Bar -->
 <script data-cfasync="false" src="https://bauval.org/14/c71efddd4478d2c8263abadcaa10f421"></script>
 </body>
