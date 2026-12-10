@@ -25,7 +25,7 @@ a{color:var(--ic)}
 .back:active,.menu:active{transform:scale(.94)}
 .back svg,.menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;min-width:0}
-.brand svg{flex:none}
+.brand svg{flex:none;width:34px;height:34px}
 .brand .ai{background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;padding:3px 6px;border-radius:6px;letter-spacing:0;line-height:1.2}
 .sheet{position:fixed;top:60px;left:0;right:0;z-index:19;background:#fff;border-bottom:1px solid var(--line);padding:4px 16px 12px;animation:drop .22s ease both}
 .sheet a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
