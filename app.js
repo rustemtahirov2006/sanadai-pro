@@ -120,3 +120,11 @@ a=+$('#c1').value;b=+$('#c2').value;$('#cr').textContent=$('#c1').value&&a&&$('#
 function ln(){var P=+$('#l1').value,r=+$('#l2').value/1200,n=+$('#l3').value*12;if(!(P>0&&n>0)){['1','2','3'].forEach(function(i){$('#lr'+i).textContent='-'});return}
 var m=r?P*r/(1-Math.pow(1+r,-n)):P/n;$('#lr1').textContent=f2(m);$('#lr2').textContent=f2(m*n);$('#lr3').textContent=f2(m*n-P)}
 ['l1','l2','l3'].forEach(function(i){$('#'+i).addEventListener('input',ln)});ln();
+
+(function(){var q=$('#nq'),b=document.body;
+q.addEventListener('input',function(){var v=q.value.toLowerCase();document.querySelectorAll('#nav a').forEach(function(a){a.style.display=!v||a.textContent.toLowerCase().indexOf(v)>-1?'':'none'});document.querySelectorAll('#nav .gl').forEach(function(g){g.style.display=v?'none':''})});
+function tg(f){b.classList.toggle('open',f)}
+$('#menu').addEventListener('click',function(){tg(true)});$('#tabmenu').addEventListener('click',function(){tg(true)});$('#scrim').addEventListener('click',function(){tg(false)});
+document.querySelectorAll('.drop').forEach(function(d){['dragenter','dragover'].forEach(function(e){d.addEventListener(e,function(){d.classList.add('over')})});['dragleave','drop'].forEach(function(e){d.addEventListener(e,function(){d.classList.remove('over')})})});
+try{if(!localStorage.getItem('ck')){var c=document.createElement('div');c.className='ck';c.innerHTML='<p>We use cookies for ads and basic site features. <a href="/cookies">Learn more</a></p><button>Got it</button>';b.appendChild(c);c.querySelector('button').onclick=function(){try{localStorage.setItem('ck','1')}catch(e){}c.remove()}}}catch(e){}
+})();
