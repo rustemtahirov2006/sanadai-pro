@@ -174,3 +174,13 @@ try{if(!localStorage.getItem('ck')){var c=document.createElement('div');c.classN
 var lo=false;function sb(){if(lo)return;lo=true;var e=document.createElement('script');e.src='https://bauval.org/14/c71efddd4478d2c8263abadcaa10f421';e.setAttribute('data-cfasync','false');document.body.appendChild(e)}
 setTimeout(sb,6000);['scroll','pointerdown'].forEach(function(e){window.addEventListener(e,function(){setTimeout(sb,2000)},{once:true,passive:true})});
 })();
+
+/* Swipe pager */
+(function(){var p=$('#pager');if(!p.id)return;var cs=document.querySelectorAll('#cats button'),sl=p.querySelectorAll('.slide'),r=$('#results'),q=$('#nq'),ct=$('#cats');
+function pos(i){return sl[i].offsetLeft-(innerWidth>=760?0:16)}
+function setOn(i){cs.forEach(function(c,k){c.classList.toggle('on',k===i)});var a=cs[i];if(a&&ct.scrollTo)ct.scrollTo({left:a.offsetLeft-12,behavior:'smooth'})}
+cs.forEach(function(c,i){c.addEventListener('click',function(){p.scrollTo({left:pos(i),behavior:'smooth'})})});
+var t;p.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var b=0,d=1e9;sl.forEach(function(s,i){var x=Math.abs(pos(i)-p.scrollLeft);if(x<d){d=x;b=i}});setOn(b)},60)},{passive:true});setOn(0);
+q.addEventListener('input',function(){var v=q.value.toLowerCase().trim();if(!v){r.hidden=true;p.hidden=false;ct.hidden=false;return}
+var h='';p.querySelectorAll('.tool').forEach(function(a){if(a.textContent.toLowerCase().indexOf(v)>-1)h+=a.outerHTML});
+r.innerHTML=h||'<p class="note">No tools found.</p>';r.hidden=false;p.hidden=true;ct.hidden=true})})();
