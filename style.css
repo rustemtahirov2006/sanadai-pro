@@ -119,3 +119,28 @@ main{padding-top:28px}
 .slide .chip svg,#results .chip svg{width:36px;height:36px}
 .slide .tool b,#results .tool b{font-size:17px}
 @media(min-width:760px){.pager{margin:8px 0 0;padding:0}.slide .tools,#results{grid-template-columns:repeat(3,1fr)}}
+/* touch polish */
+html{-webkit-tap-highlight-color:transparent}
+a,button,label,.tool,.cats button{-webkit-tap-highlight-color:transparent}
+.tool,.cats button,.pg{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media(hover:none){.tool:hover{border-color:var(--line);transform:none}.drop:hover{transform:none;background:var(--tint)}button:hover:not(:disabled),.btn:hover{opacity:1}.back:hover,.menu:hover{background:var(--bg)}}
+/* category pill */
+.cats button{position:relative;z-index:1}
+.cats button.on{background:transparent;border-color:transparent;color:#fff}
+.cats .pl{position:absolute;top:14px;left:0;height:38px;border-radius:20px;background:var(--ic);z-index:0;transition:background-color .3s;will-change:transform,width}
+@keyframes rise2{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.slide.act .tool{animation:rise2 .4s cubic-bezier(.2,.7,.2,1) both}
+.slide.act .tool:nth-child(2){animation-delay:.05s}.slide.act .tool:nth-child(3){animation-delay:.1s}.slide.act .tool:nth-child(4){animation-delay:.15s}.slide.act .tool:nth-child(5){animation-delay:.2s}
+/* new tools */
+input[type=date]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #D4DDD9;border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+#oggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 14px}
+@media(min-width:560px){#oggrid{grid-template-columns:repeat(3,1fr)}}
+.pg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;transition:opacity .25s,transform .25s;animation:pop .35s both}
+.pg.del{opacity:.3}
+.th2{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:#fff;border-radius:8px}
+.th2 canvas{max-width:100%;max-height:100%;transition:transform .3s}
+.pn{font-weight:700;font-size:13px;margin:6px 0}
+.pb{display:flex;gap:4px;justify-content:center}
+.pb button{min-height:38px;min-width:38px;padding:0;font-size:18px;line-height:1}
+.ir{display:grid;grid-template-columns:1fr 58px 78px 42px;gap:6px;margin:0 0 8px}
+.ir input{padding:10px 8px;min-width:0}.ir .ix{padding:0;min-height:46px;font-size:20px}
