@@ -99,8 +99,8 @@ catch(e){m.textContent='Could not create the PDF. Make sure every file is a norm
 /* OCR */
 $('#ocgo').addEventListener('click',async function(){var m=$('#ocmsg');m.textContent='Loading reader...';
 try{await lib('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js');
-var r=await Tesseract.recognize($('#ocin').files[0],$('#oclang').value,{logger:function(x){if(x.status==='recognizing text')m.textContent='Reading text... '+Math.round(x.progress*100)+'%'}});
-$('#octext').value=r.data.text.trim();m.textContent=r.data.text.trim()?'Done.':'No text found. Try a sharper, larger image.'}
+var r=await Tesseract.recognize($('#ocin').files[0],$('#oclang').value,{logger:function(x){if(x.progress!=null&&$('#ocprog').id)PG('ocprog').set(Math.round(x.progress*100),(x.status==='recognizing text'?'Reading text ':'Loading language data ')+Math.round(x.progress*100)+'%');if(x.status==='recognizing text')m.textContent='Reading text... '+Math.round(x.progress*100)+'%'}});
+$('#octext').value=r.data.text.trim();if($('#ocprog').id)PG('ocprog').hide();m.textContent=r.data.text.trim()?'Done.':'No text found. Try a sharper, larger image.'}
 catch(e){m.textContent='Could not read the image. Check your connection and try again.'}});
 $('#occopy').addEventListener('click',function(){var t=$('#octext');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);$('#occopy').textContent='Copied';setTimeout(function(){$('#occopy').textContent='Copy text'},1500)});
 
@@ -170,9 +170,7 @@ var q=$('#nq');if(q.id)q.addEventListener('input',function(){var v=q.value.toLow
 document.querySelectorAll('.tool').forEach(function(a){a.style.display=!v||a.textContent.toLowerCase().indexOf(v)>-1?'':'none'});
 document.querySelectorAll('.grp').forEach(function(g){g.style.display=g.querySelector('.tool:not([style*="none"])')?'':'none'})});
 document.querySelectorAll('.drop').forEach(function(d){['dragenter','dragover'].forEach(function(e){d.addEventListener(e,function(){d.classList.add('over')})});['dragleave','drop'].forEach(function(e){d.addEventListener(e,function(){d.classList.remove('over')})})});
-try{if(!localStorage.getItem('ck')){var c=document.createElement('div');c.className='ck';c.innerHTML='<p>We use cookies for ads and basic features. <a href="/cookies">Learn more</a></p><button>Got it</button>';b.appendChild(c);c.querySelector('button').onclick=function(){try{localStorage.setItem('ck','1')}catch(e){}c.remove()}}}catch(e){}
-var lo=false;function sb(){if(lo)return;lo=true;var e=document.createElement('script');e.src='https://bauval.org/14/c71efddd4478d2c8263abadcaa10f421';e.setAttribute('data-cfasync','false');document.body.appendChild(e)}
-setTimeout(sb,6000);['scroll','pointerdown'].forEach(function(e){window.addEventListener(e,function(){setTimeout(sb,2000)},{once:true,passive:true})});
+try{if(!localStorage.getItem('ck')){var c=document.createElement('div');c.className='ck';c.innerHTML='<p>We use cookies for basic site features. <a href="/cookies">Learn more</a></p><button>Got it</button>';b.appendChild(c);c.querySelector('button').onclick=function(){try{localStorage.setItem('ck','1')}catch(e){}c.remove()}}}catch(e){}
 })();
 
 /* Swipe pager */
@@ -312,3 +310,68 @@ var im=await o.embedJpg(await (await jpg(c)).arrayBuffer());o.addPage([b.width,b
 save(new Blob([await o.save()],{type:'application/pdf'}),'redacted.pdf')}
 m.textContent='Done. Your PDF was downloaded.'}catch(x){m.textContent='Could not save the PDF.'}})}
 viewer('ed','edit');viewer('rd','redact');
+/* Heavy tools */
+function PG(id){var w=$('#'+id);return{set:function(p,t){if(!w.querySelector)return;w.hidden=false;w.classList.toggle('ind',p<0);w.querySelector('i').style.width=(p<0?40:p)+'%';w.querySelector('span').textContent=t||''},hide:function(){w.hidden=true}}}
+pick('#bgin','#bggo');pick('#idin','#idgo');pick('#upin','#upgo');pick('#sttin','#sttgo');pick('#vcin','#vcgo');pick('#vgin','#vggo');
+var BGM=null;
+async function cutout(file,pr){pr.set(-1,'Loading the AI model (first time only)...');if(!BGM)BGM=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+return BGM.removeBackground(file,{model:'isnet_quint8',output:{format:'image/png'},progress:function(k,c,t){if(t){var v=Math.round(c/t*100);pr.set(v,(String(k).indexOf('fetch')>-1?'Downloading the AI model ':'Removing background ')+v+'%')}else pr.set(-1,'Working...')}})}
+$('#bggo').addEventListener('click',async function(){var pr=PG('bgprog'),m=$('#bgmsg'),o=$('#bgout');o.innerHTML='';$('#bggo').disabled=true;
+try{var bl=await cutout($('#bgin').files[0],pr),u=URL.createObjectURL(bl);pr.hide();
+o.innerHTML='<img class="cut" src="'+u+'" alt="Result"><p><a class="btn" download="no-background.png" href="'+u+'">Download PNG</a> <button class="alt" id="bgw">White background JPG</button></p>';
+$('#bgw').addEventListener('click',async function(){var b=await createImageBitmap(bl),c=canv(b,1);save(await jpg(c),'white-background.jpg')});m.textContent='Done.'}
+catch(e){pr.hide();m.textContent='The AI model could not run on this device or connection. Try again or use a computer.'}$('#bggo').disabled=false});
+var idCut=null,idBox=null;
+function idDraw(){if(!idCut)return;var sz=$('#idsz').value.split('x'),W=+sz[0],H=+sz[1],c=$('#idcv');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle=$('#idbg').value;x.fillRect(0,0,W,H);
+var dy=H*(.06+$('#idy').value/100),s=Math.max(W*.9*($('#idz').value/100)/idBox.w,(H-dy)/idBox.h),dw=idBox.w*s,dh=idBox.h*s;x.drawImage(idCut,idBox.x,idBox.y,idBox.w,idBox.h,(W-dw)/2,dy,dw,dh)}
+['idsz','idbg','idz','idy'].forEach(function(i){$('#'+i).addEventListener('input',idDraw)});
+$('#idgo').addEventListener('click',async function(){var pr=PG('idprog'),m=$('#idmsg');$('#idgo').disabled=true;
+try{var bl=await cutout($('#idin').files[0],pr);idCut=await createImageBitmap(bl);var s=Math.min(1,300/Math.max(idCut.width,idCut.height)),c=document.createElement('canvas');c.width=Math.round(idCut.width*s);c.height=Math.round(idCut.height*s);
+var x=c.getContext('2d');x.drawImage(idCut,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height).data,x0=c.width,y0=c.height,x1=0,y1=0;
+for(var y=0;y<c.height;y++)for(var q=0;q<c.width;q++)if(d[(y*c.width+q)*4+3]>40){if(q<x0)x0=q;if(q>x1)x1=q;if(y<y0)y0=y;if(y>y1)y1=y}
+idBox={x:x0/s,y:y0/s,w:(x1-x0+1)/s,h:(y1-y0+1)/s};pr.hide();$('#idbox').hidden=false;idDraw();m.textContent='Adjust zoom and position, then download.'}
+catch(e){pr.hide();m.textContent='The AI model could not run on this device or connection.'}$('#idgo').disabled=false});
+$('#idd').addEventListener('click',function(){$('#idcv').toBlob(function(b){save(b,'id-photo.jpg')},'image/jpeg',.95)});
+$('#idp').addEventListener('click',function(){var p=$('#idcv'),W=1800,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+var g=20,cols=Math.max(1,Math.floor((W-g)/(p.width+g))),rows=Math.max(1,Math.floor((H-g)/(p.height+g))),ox=(W-(cols*(p.width+g)-g))/2,oy=(H-(rows*(p.height+g)-g))/2;
+for(var r=0;r<rows;r++)for(var q=0;q<cols;q++)x.drawImage(p,ox+q*(p.width+g),oy+r*(p.height+g));c.toBlob(function(b){save(b,'id-photo-sheet.jpg')},'image/jpeg',.95)});
+function sharpen(c){var x=c.getContext('2d'),W=c.width,H=c.height,d=x.getImageData(0,0,W,H),s=d.data,o=new Uint8ClampedArray(s),a=.3;
+for(var y=1;y<H-1;y++)for(var q=1;q<W-1;q++){var i=(y*W+q)*4;for(var k=0;k<3;k++)o[i+k]=s[i+k]*(1+4*a)-a*(s[i-4+k]+s[i+4+k]+s[i-W*4+k]+s[i+W*4+k])}d.data.set(o);x.putImageData(d,0,0)}
+function quickUp(b,k){var s=k;if(b.width*b.height*s*s>16e6)s=Math.sqrt(16e6/(b.width*b.height));var c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);var x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);sharpen(c);return c.toDataURL('image/png')}
+$('#upgo').addEventListener('click',async function(){var pr=PG('upprog'),m=$('#upmsg'),o=$('#upout'),f=$('#upin').files[0];o.innerHTML='';$('#upgo').disabled=true;var u=null;
+try{var b=await createImageBitmap(f);
+if($('#upm').value==='ai'){if(Math.max(b.width,b.height)>800){m.textContent='AI mode works on photos up to 800 px on the longest side. Use Quick upscale for bigger photos.';pr.hide();$('#upgo').disabled=false;return}
+try{pr.set(-1,'Loading the AI model (first time only)...');await lib('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');await lib('https://cdn.jsdelivr.net/npm/upscaler@1.0.0-beta.19/dist/browser/umd/upscaler.min.js');
+var up=new Upscaler(),im=new Image();im.src=URL.createObjectURL(f);await im.decode();u=await up.upscale(im,{patchSize:64,padding:4,progress:function(p){pr.set(Math.round(p*100),'Enhancing '+Math.round(p*100)+'%')}})}
+catch(e){m.textContent='AI mode could not run here, so the quick method was used.';u=null}}
+if(!u){pr.set(-1,'Enlarging...');await new Promise(function(r){setTimeout(r,30)});u=quickUp(b,+$('#ups').value)}
+pr.hide();o.innerHTML='<img class="cut" src="'+u+'" alt="Result"><p><a class="btn" download="enlarged.png" href="'+u+'">Download PNG</a></p>'}
+catch(e){pr.hide();m.textContent='Could not read this image.'}$('#upgo').disabled=false});
+$('#sttgo').addEventListener('click',async function(){var pr=PG('sttprog'),m=$('#sttmsg'),f=$('#sttin').files[0];$('#sttgo').disabled=true;$('#stttext').value='';
+try{if(f.size>150*1048576)throw new Error('big');pr.set(-1,'Reading the file...');var ac=new(window.AudioContext||window.webkitAudioContext)(),buf=await ac.decodeAudioData(await f.arrayBuffer());
+if(buf.duration>1200){pr.hide();m.textContent='This file is longer than 20 minutes.';$('#sttgo').disabled=false;return}
+var oc=new OfflineAudioContext(1,Math.ceil(buf.duration*16000),16000),sr=oc.createBufferSource();sr.buffer=buf;sr.connect(oc.destination);sr.start();var au=(await oc.startRendering()).getChannelData(0);
+var T=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/+esm');T.env.allowLocalModels=false;
+var pipe=await T.pipeline('automatic-speech-recognition','Xenova/whisper-'+$('#sttm').value,{progress_callback:function(x){if(x.status==='progress')pr.set(Math.round(x.progress),'Downloading the AI model '+Math.round(x.progress)+'%')}});
+pr.set(-1,'Transcribing... keep this tab open');var l=$('#sttl').value,o={chunk_length_s:30,stride_length_s:5,task:'transcribe'};if(l)o.language=l;
+var r=await pipe(au,o);$('#stttext').value=(r.text||'').trim();pr.hide();m.textContent=r.text?'Done.':'No speech found.'}
+catch(e){pr.hide();m.textContent='Could not transcribe this file on this device. Try a shorter file or a computer.'}$('#sttgo').disabled=false});
+$('#sttcopy').addEventListener('click',function(){var t=$('#stttext');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);$('#sttcopy').textContent='Copied';setTimeout(function(){$('#sttcopy').textContent='Copy text'},1500)});
+$('#sttdl').addEventListener('click',function(){var v=$('#stttext').value;if(v)save(new Blob([v],{type:'text/plain'}),'transcript.txt')});
+var FFI=null;
+async function ffLoad(pr){if(FFI)return FFI;pr.set(-1,'Loading the video engine (first time only)...');var B='https://cdn.jsdelivr.net/npm/@ffmpeg/';
+await lib(B+'ffmpeg@0.12.10/dist/umd/ffmpeg.js');await lib(B+'util@0.12.1/dist/umd/index.js');var U=FFmpegUtil,C=B+'core@0.12.6/dist/umd/',f=new FFmpegWASM.FFmpeg();
+await f.load({coreURL:await U.toBlobURL(C+'ffmpeg-core.js','text/javascript'),wasmURL:await U.toBlobURL(C+'ffmpeg-core.wasm','application/wasm'),classWorkerURL:await U.toBlobURL(B+'ffmpeg@0.12.10/dist/umd/814.ffmpeg.js','text/javascript')});FFI=f;return f}
+async function ffRun(file,pre,args,out,mime,pr,label){if(file.size>100*1048576)throw new Error('big');var f=await ffLoad(pr),U=FFmpegUtil,ext=(file.name.match(/\.[^.]+$/)||['.mp4'])[0],inn='in'+ext;
+function on(e){var v=Math.max(1,Math.min(99,Math.round((e.progress||0)*100)));pr.set(v,label+' '+v+'%')}f.on('progress',on);pr.set(-1,label+'...');
+try{await f.writeFile(inn,await U.fetchFile(file));var rc=await f.exec(['-y'].concat(pre,['-i',inn],args,[out]));if(rc!==0)throw new Error('ffmpeg');var d=await f.readFile(out);try{await f.deleteFile(inn);await f.deleteFile(out)}catch(e){}return new Blob([d.buffer],{type:mime})}
+finally{f.off('progress',on)}}
+$('#vcgo').addEventListener('click',async function(){var pr=PG('vcprog'),m=$('#vcmsg'),o=$('#vcout'),f=$('#vcin').files[0];o.innerHTML='';$('#vcgo').disabled=true;
+try{var bl=await ffRun(f,[],['-c:v','libx264','-preset','ultrafast','-crf',$('#vcq').value,'-vf','scale=-2:min('+$('#vcs').value+'\\,ih)','-c:a','aac','-b:a','96k','-movflags','+faststart'],'out.mp4','video/mp4',pr,'Compressing');
+var u=URL.createObjectURL(bl);pr.hide();o.innerHTML='<video controls playsinline src="'+u+'" style="max-width:100%;border-radius:12px"></video><p>'+kb(f.size)+' to '+kb(bl.size)+'</p><p><a class="btn" download="compressed.mp4" href="'+u+'">Download MP4</a></p>';m.textContent='Done.'}
+catch(e){pr.hide();m.textContent=e.message==='big'?'This video is larger than 100 MB.':'The video engine could not run on this device. Try a smaller file or a computer.'}$('#vcgo').disabled=false});
+$('#vggo').addEventListener('click',async function(){var pr=PG('vgprog'),m=$('#vgmsg'),o=$('#vgout'),f=$('#vgin').files[0];o.innerHTML='';$('#vggo').disabled=true;
+var ln=Math.max(1,Math.min(15,+$('#vgl').value||5)),w=$('#vgw').value;
+try{var bl=await ffRun(f,['-ss',String(Math.max(0,+$('#vgs').value||0)),'-t',String(ln)],['-vf','fps='+$('#vgf').value+',scale='+w+':-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse'],'out.gif','image/gif',pr,'Making GIF');
+var u=URL.createObjectURL(bl);pr.hide();o.innerHTML='<img class="cut" src="'+u+'" alt="GIF"><p>'+kb(bl.size)+'</p><p><a class="btn" download="clip.gif" href="'+u+'">Download GIF</a></p>';m.textContent='Done.'}
+catch(e){pr.hide();m.textContent=e.message==='big'?'This video is larger than 100 MB.':'The video engine could not run on this device. Try a smaller file or a computer.'}$('#vggo').disabled=false});

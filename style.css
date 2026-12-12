@@ -148,3 +148,11 @@ input[type=date]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border
 .stage canvas{display:block;width:100%;height:auto}
 .stage canvas+canvas{position:absolute;left:0;top:0}
 input[type=color]{cursor:pointer}
+.g-media{--ic:#C2306F;--ic2:#F2A6C6;--tint:#FCE9F1}
+.prog{margin:12px 0}
+.prog .bar{height:10px;border-radius:6px;background:var(--tint);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ic);border-radius:6px;transition:width .3s}
+.prog.ind i{width:40%!important;animation:slide 1.1s ease-in-out infinite}
+.prog span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.cut{background:repeating-conic-gradient(#e9eeec 0 25%,#fff 0 50%) 50%/20px 20px;border-radius:12px;display:block;max-width:100%;margin:8px 0}
